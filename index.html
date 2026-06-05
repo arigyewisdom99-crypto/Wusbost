@@ -1,614 +1,732 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WisBoost - Boost Your Social Media Presence</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #7c3aed;
-            --dark: #1e293b;
-            --light: #f8fafc;
-            --gray: #64748b;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f1f5f9;
-            color: var(--dark);
-            line-height: 1.6;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-        
-        /* Header Styles */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo i {
-            margin-right: 10px;
-            font-size: 2rem;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 2rem;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        
-        .nav-links a:hover {
-            color: #e0f2fe;
-        }
-        
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        
-        /* Hero Section */
-        .hero {
-            padding: 5rem 0;
-            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(124, 58, 237, 0.9)), url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            background-color: white;
-            color: var(--primary);
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* Services Section */
-        .services {
-            padding: 5rem 0;
-            background-color: white;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--dark);
-            margin-bottom: 1rem;
-        }
-        
-        .section-title p {
-            color: var(--gray);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .service-card {
-            background-color: var(--light);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .service-icon {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            font-size: 2.5rem;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        
-        .service-content {
-            padding: 1.5rem;
-        }
-        
-        .service-content h3 {
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-        
-        .service-content p {
-            color: var(--gray);
-            margin-bottom: 1rem;
-        }
-        
-        /* How It Works Section */
-        .how-it-works {
-            padding: 5rem 0;
-            background-color: #f8fafc;
-        }
-        
-        .steps {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            margin-top: 3rem;
-        }
-        
-        .step {
-            flex: 1;
-            min-width: 250px;
-            text-align: center;
-            padding: 0 1.5rem;
-            margin-bottom: 2rem;
-        }
-        
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin: 0 auto 1.5rem;
-        }
-        
-        .step h3 {
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-        
-        .step p {
-            color: var(--gray);
-        }
-        
-        /* WhatsApp Section */
-        .whatsapp-section {
-            padding: 5rem 0;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            text-align: center;
-        }
-        
-        .whatsapp-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .whatsapp-section p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-        }
-        
-        .whatsapp-button {
-            display: inline-flex;
-            align-items: center;
-            background-color: #25D366;
-            color: white;
-            padding: 15px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .whatsapp-button i {
-            margin-right: 10px;
-            font-size: 1.5rem;
-        }
-        
-        .whatsapp-button:hover {
-            background-color: #128C7E;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .phone-number {
-            display: block;
-            margin-top: 1rem;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-        
-        /* Footer */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 3rem 0 1.5rem;
-        }
-        
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-column {
-            flex: 1;
-            min-width: 250px;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-column h3 {
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 50px;
-            height: 3px;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-        }
-        
-        .footer-links {
-            list-style: none;
-        }
-        
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-        
-        .footer-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        
-        .footer-links a:hover {
-            color: white;
-        }
-        
-        .social-links {
-            display: flex;
-            margin-top: 1rem;
-        }
-        
-        .social-links a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: #334155;
-            color: white;
-            border-radius: 50%;
-            margin-right: 10px;
-            transition: all 0.3s ease;
-        }
-        
-        .social-links a:hover {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            transform: translateY(-3px);
-        }
-        
-        .copyright {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid #334155;
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-        
-        /* Responsive Styles */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .mobile-menu {
-                display: block;
-            }
-            
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
-            .section-title h2 {
-                font-size: 2rem;
-            }
-            
-            .steps {
-                flex-direction: column;
-            }
-            
-            .step {
-                margin-bottom: 2.5rem;
-            }
-            
-            .whatsapp-section h2 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>UNSA Scholarship | Official Examination Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0c10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* PROFESSIONAL DARK THEME WITH BLUE / RED ACCENTS */
+    .app-container {
+      width: 100%;
+      max-width: 1300px;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: all 0.2s;
+      border: 1px solid rgba(0, 50, 80, 0.15);
+    }
+
+    /* HEADER: Deep navy blue with red accent line */
+    .brand {
+      background: linear-gradient(135deg, #0a1a2f 0%, #0c2a3b 100%);
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 4px solid #c93a3a;
+      position: relative;
+    }
+    .brand h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      color: white;
+    }
+    .brand h1 span {
+      font-weight: 500;
+      background: #c93a3a;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      margin-left: 14px;
+      vertical-align: middle;
+    }
+    .exam-badge {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(4px);
+      padding: 6px 18px;
+      border-radius: 40px;
+      color: #e0e9f0;
+      font-weight: 500;
+      font-size: 0.85rem;
+      border-left: 2px solid #c93a3a;
+    }
+
+    /* main content */
+    .page {
+      padding: 2rem 2.2rem;
+      background: #ffffff;
+    }
+
+    /* LOGIN CARD - sleek */
+    .login-card {
+      max-width: 520px;
+      margin: 1rem auto;
+      background: #fefefe;
+      border-radius: 32px;
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      border: 1px solid #eef2f5;
+    }
+    .login-card h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #0f2b38;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
+    }
+    .login-card .sub {
+      color: #4d6a7c;
+      border-left: 3px solid #c93a3a;
+      padding-left: 12px;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+    .input-group {
+      margin-bottom: 1.6rem;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #1f3e4c;
+      font-size: 0.9rem;
+    }
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      transition: 0.2s;
+      font-family: inherit;
+      background: white;
+    }
+    input:focus {
+      outline: none;
+      border-color: #1e6f8c;
+      box-shadow: 0 0 0 3px rgba(30,111,140,0.15);
+    }
+    .btn {
+      background: #0f2b38;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #c93a3a;
+      box-shadow: 0 4px 8px rgba(201,58,58,0.2);
+    }
+    .btn-primary:hover {
+      background: #a82e2e;
+      transform: translateY(-1px);
+    }
+    .error-msg {
+      color: #c93a3a;
+      background: #fff3f3;
+      padding: 10px;
+      border-radius: 40px;
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* exam area */
+    .exam-header {
+      background: #f8fafd;
+      padding: 1rem 1.8rem;
+      border-radius: 24px;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-left: 6px solid #c93a3a;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .timer-box {
+      background: #0a1a2f;
+      padding: 8px 24px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.6rem;
+      font-family: monospace;
+      letter-spacing: 2px;
+    }
+    .question-nav {
+      background: white;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #0f2b38;
+      border: 1px solid #cbdbe2;
+    }
+    .question-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      border: 1px solid #eef2f8;
+    }
+    .question-text {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      color: #0a1a2f;
+      line-height: 1.3;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fbfdff;
+      padding: 12px 20px;
+      border-radius: 60px;
+      border: 1px solid #e3eaf0;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .option.selected {
+      background: #eef4fc;
+      border-color: #1e6f8c;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .option input {
+      width: 20px;
+      height: 20px;
+      accent-color: #c93a3a;
+      margin: 0;
+    }
+    .option label {
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1;
+      color: #1f3a48;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-buttons button {
+      background: #eef3f7;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      color: #1f556e;
+    }
+    .nav-buttons button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .submit-btn {
+      background: #c93a3a !important;
+      color: white !important;
+    }
+    .warning-message {
+      background: #fef6e0;
+      border-left: 5px solid #e0a800;
+      padding: 12px 20px;
+      border-radius: 20px;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .result-area {
+      text-align: center;
+      padding: 2rem;
+    }
+    .score-badge {
+      font-size: 3rem;
+      font-weight: 800;
+      background: #0a1a2f;
+      display: inline-block;
+      padding: 12px 40px;
+      border-radius: 60px;
+      color: white;
+      margin: 20px 0;
+    }
+    footer {
+      background: #f4f7fc;
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.75rem;
+      color: #4f6f82;
+      border-top: 1px solid #e2e9f0;
+    }
+    @media (max-width: 680px) {
+      .page { padding: 1.2rem; }
+      .question-text { font-size: 1.2rem; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <div class="logo">
-                    <i class="fas fa-rocket"></i>
-                    <span>WisBoost</span>
-                </div>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#how-it-works">How It Works</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <h1>Boost Your Social Media Presence</h1>
-            <p>Get more visibility, engagement, and followers across all major social platforms with WisBoost's professional boosting services.</p>
-            <a href="#services" class="cta-button">Explore Services</a>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our Boosting Services</h2>
-                <p>We offer a wide range of social media boosting services to help you grow your online presence</p>
-            </div>
-<div><button><link rel="stylesheet" href="wisdom.html"></button>
+<div class="app-container" id="appRoot">
+  <div class="brand">
+    <h1>UNSA <span>Scholarship</span></h1>
+    <div class="exam-badge">🔒 Official Examination | 2 Hours</div>
   </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>WhatsApp Channel Boosting</h3>
-                        <p>Increase your WhatsApp channel subscribers and engagement with our targeted boosting services.</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>WhatsApp Groups</h3>
-                        <p>Grow your WhatsApp groups with active members who are interested in your content or business.</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fab fa-youtube"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>YouTube Views</h3>
-                        <p>Boost your YouTube video views, likes, and comments to increase visibility and algorithm ranking.</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fab fa-tiktok"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>TikTok Accounts</h3>
-                        <p>Grow your TikTok account with followers, likes, and shares to become a TikTok influencer.</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>TikTok Videos</h3>
-                        <p>Boost specific TikTok videos to go viral and reach a wider audience on the platform.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div id="dynamicPage"></div>
+  <footer>© UNSA Scholarship Commission — Integrity & Academic Excellence</footer>
+</div>
 
-    <!-- How It Works Section -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <div class="section-title">
-                <h2>How It Works</h2>
-                <p>Getting your social media boosted is simple and straightforward</p>
-            </div>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Choose Your Service</h3>
-                    <p>Select the social media platform and type of boosting you need from our services.</p>
-                </div>
-            
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Send Your Link via WhatsApp</h3>
-                    <p>Contact us on WhatsApp with the link you want to boost and your requirements.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Get Boosted</h3>
-                    <p>We'll process your request and start boosting your social media presence immediately.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<script>
+  // ========================
+  // AUTHORIZED LOGINS — ONLY users listed here can access.
+  // Format: "ApplicantID": "UniquePassCode"
+  // You can add / remove entries. Unauthorized IDs/Passcodes will be rejected.
+  // ========================
+  const AUTHORIZED_CREDENTIALS = {
+    "UNSA-1001": "PASS2025",
+    "UNSA-1002": "XMERIT44",
+    "UNSA-1003": "SCHOLAR99",
+    "UNSA-1004": "REDEMPTION",
+    "UNSA-1005": "BLUERIBBON",
+    "UNSA-1006": "AFRICA2025",
+    "UNSA-1007": "GLOBALLEAD",
+    "UNSA-1008": "EXCEL123",
+    "UNSA-1009": "HONORS77",
+    "UNSA-1010": "FUTUREWIN"
+  };
 
-    <!-- WhatsApp Section -->
-    <section class="whatsapp-section" id="contact">
-        <div class="container">
-            <h2>Ready to Boost Your Social Media?</h2>
-            <p>Send us your link on WhatsApp and we'll get started right away!</p>
-            <a href="https://wa.me/256768683166" class="whatsapp-button" target="_blank">
-                <i class="fab fa-whatsapp"></i>
-                Send Link on WhatsApp
-            </a>
-            <span class="phone-number">+256 768 683166</span>
-        </div>
-    </section>
+  // Sample exam questions (20)
+  const QUESTIONS = [
+    { text: "What is the capital of France?", options: ["Berlin", "Madrid", "Paris", "Lisbon"], correct: 2 },
+    { text: "Solve: 15 × 4 = ?", options: ["45", "60", "55", "70"], correct: 1 },
+    { text: "Which planet is known as the Red Planet?", options: ["Mars", "Jupiter", "Venus", "Saturn"], correct: 0 },
+    { text: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "Jane Austen", "William Shakespeare", "Mark Twain"], correct: 2 },
+    { text: "What is the square root of 64?", options: ["6", "7", "8", "9"], correct: 2 },
+    { text: "Which element has the chemical symbol 'O'?", options: ["Gold", "Oxygen", "Osmium", "Hydrogen"], correct: 1 },
+    { text: "In which year did World War II end?", options: ["1943", "1944", "1945", "1946"], correct: 2 },
+    { text: "What is the largest ocean on Earth?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], correct: 3 },
+    { text: "Who painted the Mona Lisa?", options: ["Van Gogh", "Picasso", "Da Vinci", "Rembrandt"], correct: 2 },
+    { text: "Which is the longest river in the world?", options: ["Amazon", "Nile", "Yangtze", "Mississippi"], correct: 1 },
+    { text: "What is 7 × 8?", options: ["48", "56", "64", "54"], correct: 1 },
+    { text: "Which country gifted the Statue of Liberty to the USA?", options: ["England", "Spain", "France", "Germany"], correct: 2 },
+    { text: "Who developed the theory of relativity?", options: ["Newton", "Galileo", "Einstein", "Tesla"], correct: 2 },
+    { text: "What is the hardest natural substance?", options: ["Iron", "Gold", "Diamond", "Platinum"], correct: 2 },
+    { text: "Which is the smallest continent?", options: ["Europe", "Australia", "Antarctica", "South America"], correct: 1 },
+    { text: "Who is known as the 'Father of Computer'?", options: ["Babbage", "Turing", "Von Neumann", "Jobs"], correct: 0 },
+    { text: "What does HTTP stand for?", options: ["HyperText Transfer Protocol", "High Transfer Text Protocol", "Hyper Transfer Text", "None"], correct: 0 },
+    { text: "Which vitamin is produced by human skin when exposed to sunlight?", options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin E"], correct: 2 },
+    { text: "Who wrote the national anthem of India?", options: ["Bankim Chandra", "Rabindranath Tagore", "Sarojini Naidu", "Muhammad Iqbal"], correct: 1 },
+    { text: "What is 2^5?", options: ["16", "32", "24", "28"], correct: 1 }
+  ];
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>WisBoost</h3>
-                    <p>Your trusted partner for social media growth and boosting services across all major platforms.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Services</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">WhatsApp Channel</a></li>
-                        <li><a href="#">WhatsApp Groups</a></li>
-                        <li><a href="#">YouTube Views</a></li>
-                        <li><a href="#">TikTok Accounts</a></li>
-                        <li><a href="#">TikTok Videos</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#how-it-works">How It Works</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact Info</h3>
-                    <ul class="footer-links">
-                        <li><i class="fas fa-phone"></i> +256 768 683166</li>
-                        <li><i class="fab fa-whatsapp"></i> WhatsApp Only</li>
-                        <li><i class="far fa-clock"></i> 24/7 Available</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2023 WisBoost. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+  // Global state
+  let appState = {
+    loggedIn: false,
+    examActive: false,
+    examCompleted: false,
+    cancelledDueToClose: false,
+    currentIndex: 0,
+    answers: new Array(QUESTIONS.length).fill(null),
+    timeRemainingSeconds: 2 * 60 * 60, // 7200 sec
+    timerInterval: null,
+    submissionResult: null,
+    currentApplicantId: ""
+  };
 
-    <script>
-        // Mobile menu toggle
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+  // Helper: render dynamic page
+  function render() {
+    const container = document.getElementById("dynamicPage");
+    if (!container) return;
+
+    if (appState.cancelledDueToClose) {
+      container.innerHTML = renderCancelledPage();
+      attachResetHandler();
+      return;
+    }
+    if (appState.examCompleted) {
+      container.innerHTML = renderResultPage();
+      attachResetHandler();
+      return;
+    }
+    if (!appState.loggedIn) {
+      container.innerHTML = renderLoginPage();
+      attachLoginHandler();
+      return;
+    }
+    if (appState.loggedIn && !appState.examActive) {
+      container.innerHTML = renderIntroPage();
+      attachIntroHandler();
+      return;
+    }
+    if (appState.examActive && !appState.examCompleted) {
+      container.innerHTML = renderExamPage();
+      attachExamHandlers();
+      updateTimerDisplay();
+    }
+  }
+
+  // ----- LOGIN PAGE (strictly controlled) -----
+  function renderLoginPage() {
+    return `
+      <div class="page">
+        <div class="login-card">
+          <h2>🔐 Secure Access</h2>
+          <p class="sub">Only authorized applicants may enter. Credentials are issued by UNSA.</p>
+          <div class="input-group">
+            <label>📘 Applicant ID</label>
+            <input type="text" id="applicantId" placeholder="e.g., UNSA-1001" autocomplete="off" />
+          </div>
+          <div class="input-group">
+            <label>🔑 Private Passcode</label>
+            <input type="password" id="passcode" placeholder="········" />
+          </div>
+          <button class="btn btn-primary" id="loginBtn">➡️ Verify & Enter</button>
+          <div id="loginFeedback" class="error-msg" style="display: none;"></div>
+          <div class="warning-message" style="margin-top: 28px; background:#f0f4f9;">
+            ⚠️ Unauthorized access is prohibited. Only pre‑registered applicants receive a valid ID & passcode.
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function attachLoginHandler() {
+    const loginBtn = document.getElementById("loginBtn");
+    const feedbackDiv = document.getElementById("loginFeedback");
+    if (!loginBtn) return;
+
+    loginBtn.onclick = () => {
+      const applicantId = document.getElementById("applicantId")?.value.trim();
+      const passcode = document.getElementById("passcode")?.value.trim();
+      if (!applicantId || !passcode) {
+        showFeedback(feedbackDiv, "❌ Both Applicant ID and Passcode are required.");
+        return;
+      }
+      // Strict validation against AUTHORIZED_CREDENTIALS
+      if (AUTHORIZED_CREDENTIALS[applicantId] && AUTHORIZED_CREDENTIALS[applicantId] === passcode) {
+        // VALID LOGIN
+        appState.loggedIn = true;
+        appState.examActive = false;
+        appState.examCompleted = false;
+        appState.cancelledDueToClose = false;
+        appState.currentIndex = 0;
+        appState.answers.fill(null);
+        appState.timeRemainingSeconds = 7200;
+        appState.currentApplicantId = applicantId;
+        if (appState.timerInterval) clearInterval(appState.timerInterval);
+        appState.timerInterval = null;
+        render();
+      } else {
+        showFeedback(feedbackDiv, "⛔ Access Denied. Invalid Applicant ID or Passcode. If you believe this is an error, contact USA Scholarship board.");
+      }
+    };
+  }
+
+  function showFeedback(el, msg) {
+    if (el) {
+      el.innerText = msg;
+      el.style.display = "block";
+      setTimeout(() => { if(el) el.style.display = "none"; }, 3000);
+    }
+  }
+
+  // Intro page (guidelines)
+  function renderIntroPage() {
+    return `
+      <div class="page">
+        <div style="max-width: 760px; margin: 0 auto;">
+          <div style="background: #fbfeff; border-radius: 32px; padding: 2rem; border: 1px solid #e2edf2;">
+            <h2 style="color:#0a1a2f; font-size: 1.8rem;">📋 Examination Regulations</h2>
+            <ul style="margin: 1.5rem 0 1.8rem 1.5rem; line-height: 1.7;">
+              <li>✅ Total Questions: <strong>${QUESTIONS.length}</strong> | Duration: <strong>2 hours</strong></li>
+              <li>🚫 <strong style="color:#c93a3a;">Forward navigation only</strong> — You cannot go back to previous questions.</li>
+              <li>⚠️ Closing the browser tab or refreshing will <strong>automatically cancel</strong> your exam.</li>
+              <li>🔒 One-time login: After starting, you must complete the exam in a single session.</li>
+              <li>📌 Each question must be answered; skipped questions will be marked incorrect.</li>
+              <li>🎓 By proceeding, you confirm adherence to UNSA Scholarship honor code.</li>
+            </ul>
+            <button id="startExamBtn" class="btn btn-primary" style="background:#0f2b38;">🚀 Commence Examination</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function attachIntroHandler() {
+    const startBtn = document.getElementById("startExamBtn");
+    if (startBtn) {
+      startBtn.onclick = () => {
+        appState.examActive = true;
+        startTimer();
+        setupSecurityHandlers();
+        render();
+      };
+    }
+  }
+
+  // Exam Page
+  function renderExamPage() {
+    const q = QUESTIONS[appState.currentIndex];
+    const currentAns = appState.answers[appState.currentIndex];
+    const isLast = appState.currentIndex === QUESTIONS.length - 1;
+    let optionsHtml = '';
+    q.options.forEach((opt, idx) => {
+      const checkedAttr = (currentAns === idx) ? 'checked' : '';
+      optionsHtml += `
+        <div class="option" data-opt-index="${idx}">
+          <input type="radio" name="questionRadio" value="${idx}" id="opt_${idx}" ${checkedAttr}>
+          <label for="opt_${idx}">${escapeHtml(opt)}</label>
+        </div>
+      `;
+    });
+    return `
+      <div class="page">
+        <div class="exam-header">
+          <div class="question-nav">📌 Question ${appState.currentIndex+1} / ${QUESTIONS.length}</div>
+          <div class="timer-box" id="timerDisplay">02:00:00</div>
+        </div>
+        <div class="question-card">
+          <div class="question-text">${escapeHtml(q.text)}</div>
+          <div class="options" id="optionsContainer">
+            ${optionsHtml}
+          </div>
+          <div class="nav-buttons">
+            <button id="prevBtn" disabled>◀ Back (not allowed)</button>
+            <button id="nextBtn" class="${isLast ? 'submit-btn' : ''}">${isLast ? '✅ SUBMIT EXAM' : 'Next Question →'}</button>
+          </div>
+          <div class="warning-message">
+            ⚠️ <strong>Forward-only policy:</strong> You cannot return to previous questions. Double-check before proceeding.
+            ${isLast ? '<br>✔️ This is your final question. Press SUBMIT to complete the exam.' : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function attachExamHandlers() {
+    // Radio selection
+    const radios = document.querySelectorAll('input[name="questionRadio"]');
+    radios.forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const val = parseInt(e.target.value);
+        appState.answers[appState.currentIndex] = val;
+        // update selected style
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+        if(e.target.closest('.option')) e.target.closest('.option').classList.add('selected');
+      });
+    });
+    // Click on option divs
+    const optionDivs = document.querySelectorAll('.option');
+    optionDivs.forEach(div => {
+      div.addEventListener('click', () => {
+        const radio = div.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+        const changeEvent = new Event('change', { bubbles: true });
+        radio.dispatchEvent(changeEvent);
+      });
+      if (div.querySelector('input:checked')) div.classList.add('selected');
+    });
+
+    const nextBtn = document.getElementById("nextBtn");
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        // Save current answer before moving
+        const selectedRadio = document.querySelector('input[name="questionRadio"]:checked');
+        if (selectedRadio) {
+          appState.answers[appState.currentIndex] = parseInt(selectedRadio.value);
+        }
+        if (appState.currentIndex === QUESTIONS.length - 1) {
+          if (confirm("You are about to submit your exam. You cannot change answers after submission. Proceed?")) {
+            finalizeExam();
+          }
+        } else {
+          if (appState.currentIndex + 1 < QUESTIONS.length) {
+            appState.currentIndex++;
+            render();
+          }
+        }
+      };
+    }
+    const prevBtn = document.getElementById("prevBtn");
+    if (prevBtn) prevBtn.disabled = true;
+  }
+
+  function updateTimerDisplay() {
+    const timerEl = document.getElementById("timerDisplay");
+    if (!timerEl) return;
+    const h = Math.floor(appState.timeRemainingSeconds / 3600);
+    const m = Math.floor((appState.timeRemainingSeconds % 3600) / 60);
+    const s = appState.timeRemainingSeconds % 60;
+    timerEl.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    if (appState.timeRemainingSeconds <= 0 && appState.examActive && !appState.examCompleted) {
+      finalizeExam(true);
+    }
+  }
+
+  function startTimer() {
+    if (appState.timerInterval) clearInterval(appState.timerInterval);
+    appState.timerInterval = setInterval(() => {
+      if (appState.examActive && !appState.examCompleted && appState.timeRemainingSeconds > 0) {
+        appState.timeRemainingSeconds--;
+        updateTimerDisplay();
+        if (appState.timeRemainingSeconds <= 0) {
+          clearInterval(appState.timerInterval);
+          finalizeExam(true);
+        }
+      } else if (appState.examCompleted) {
+        if (appState.timerInterval) clearInterval(appState.timerInterval);
+      }
+    }, 1000);
+  }
+
+  function finalizeExam(isTimeout = false) {
+    if (appState.examCompleted) return;
+    if (appState.timerInterval) clearInterval(appState.timerInterval);
+    let correct = 0;
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const userAns = appState.answers[i];
+      if (userAns !== null && userAns === QUESTIONS[i].correct) correct++;
+    }
+    appState.submissionResult = { score: correct, total: QUESTIONS.length };
+    appState.examActive = false;
+    appState.examCompleted = true;
+    removeSecurityHandlers();
+    render();
+  }
+
+  function renderResultPage() {
+    const score = appState.submissionResult?.score || 0;
+    const total = QUESTIONS.length;
+    const percent = Math.round((score/total)*100);
+    let message = percent >= 70 ? "🏆 Excellent! You are shortlisted for the next round." : (percent >= 50 ? "📘 Satisfactory performance — under final review." : "📌 Unfortunately, you did not meet the required threshold.");
+    return `
+      <div class="page result-area">
+        <h2 style="color:#0a1a2f;">📊 Examination Results</h2>
+        <div class="score-badge">${score} / ${total}</div>
+        <p style="font-size:1.2rem; margin: 1rem;">Accuracy: ${percent}%</p>
+        <p>${message}</p>
+        <p style="margin-top: 1rem;">📨 Official results will be communicated via registered email.</p>
+        <button id="resetAllBtn" class="btn" style="background:#2c5a6e; width: auto; padding: 10px 32px; margin-top: 28px;">Exit Portal</button>
+      </div>
+    `;
+  }
+
+  function renderCancelledPage() {
+    return `
+      <div class="page result-area">
+        <div style="background:#fff5f5; border-radius: 32px; padding: 2rem;">
+          <h2 style="color:#b33;">⛔ EXAMINATION CANCELLED</h2>
+          <p>Your session was terminated because the browser window was closed, refreshed, or navigation was interrupted.</p>
+          <p>According to UNSA scholarship policy, the exam must be completed in a single forward-only sitting.</p>
+          <button id="resetSystemBtn" class="btn btn-primary" style="background:#5a626e;">↻ Return to Login</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Security: prevent refresh/close/visibility
+  let beforeUnloadRef = null;
+  let visibilityRef = null;
+  function setupSecurityHandlers() {
+    removeSecurityHandlers();
+    beforeUnloadRef = (e) => {
+      if (appState.examActive && !appState.examCompleted && !appState.cancelledDueToClose) {
+        cancelExamForSecurity();
+        e.preventDefault();
+        e.returnValue = "⚠️ UNSA EXAM: Closing or refreshing will cancel your exam. Are you sure?";
+        return e.returnValue;
+      }
+    };
+    visibilityRef = () => {
+      if (document.hidden && appState.examActive && !appState.examCompleted && !appState.cancelledDueToClose) {
+        cancelExamForSecurity();
+      }
+    };
+    window.addEventListener('beforeunload', beforeUnloadRef);
+    document.addEventListener('visibilitychange', visibilityRef);
+  }
+
+  function removeSecurityHandlers() {
+    if (beforeUnloadRef) window.removeEventListener('beforeunload', beforeUnloadRef);
+    if (visibilityRef) document.removeEventListener('visibilitychange', visibilityRef);
+    beforeUnloadRef = null;
+    visibilityRef = null;
+  }
+
+  function cancelExamForSecurity() {
+    if (!appState.examActive || appState.examCompleted) return;
+    if (appState.timerInterval) clearInterval(appState.timerInterval);
+    appState.examActive = false;
+    appState.examCompleted = true;
+    appState.cancelledDueToClose = true;
+    appState.submissionResult = null;
+    removeSecurityHandlers();
+    render();
+  }
+
+  function attachResetHandler() {
+    const resetBtn = document.getElementById("resetSystemBtn") || document.getElementById("resetAllBtn");
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        resetFullState();
+        render();
+      };
+    }
+  }
+
+  function resetFullState() {
+    if (appState.timerInterval) clearInterval(appState.timerInterval);
+    appState = {
+      loggedIn: false,
+      examActive: false,
+      examCompleted: false,
+      cancelledDueToClose: false,
+      currentIndex: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      timeRemainingSeconds: 7200,
+      timerInterval: null,
+      submissionResult: null,
+      currentApplicantId: ""
+    };
+    removeSecurityHandlers();
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  render();
+</script>
 </body>
-                            </html>
+</html>
